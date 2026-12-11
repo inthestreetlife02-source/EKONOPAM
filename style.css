@@ -1,0 +1,134 @@
+*, ::before, ::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg1: #7c3aed;
+    --bg2:#c4b5fd;
+    --color1: #f5f3ff;
+    --color: #f1f1f1;
+    --bgmode1: #241044;
+    --border: 1px solid #333;
+}
+
+
+body {
+    height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bgmode1);
+    color: var(--color1);
+    margin: 0px 10px 0px 10px;
+}
+
+#hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg1);
+    height: 100px;
+    border-radius: 5px;
+}
+
+#hero ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+}
+
+#hero ul li a {
+    display: flex;
+    text-decoration: none;
+    color: var(--color1); 
+}
+
+#hero ul li a:hover {
+    text-decoration: underline;
+}
+
+
+.btn-box {
+    outline: none;
+    border: 1px solid transparent;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: color .2s ease-in-out,
+                      background .2s ease-in-out;
+} 
+
+
+.btn-box:hover {
+    color: var(--color1);
+    background: var(--bgmode1);
+}
+
+.box-btn {
+    margin-right: 15px;
+}
+
+.mode img {
+    cursor: pointer;
+    transition: color .2s ease-in-out;
+}
+
+.mode img:hover {
+    color: var(--color1);
+}
+
+
+#hero-1 {
+    background: no-repeat center / cover url(https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+    margin-top: 5px;
+    border-radius: 5px;
+    height: 600px
+}
+
+.title {
+    font-size: 60px;
+    text-align: center;
+    text-transform: capitalize;
+    font-weight: 900;
+}
+
+.title span {
+    animation: color 2s ease-in-out infinite;
+}
+
+@keyframes color {
+    0%{
+        color: var(--color1);
+    }
+    25%{
+        color: var(--bg2);
+    }
+    75%{
+        color: var(--bg1);
+    }
+    100%{
+        color: var(--bg1);
+    }
+}
+
+#info {
+    font-size: 25px;
+    text-align: center;
+}
+
+#Epay {
+    background: var(--bg1);
+    margin-top: 5px;
+}
+
+#Epay h2 {
+    text-align: center;
+    font-size: 60px;
+    font-weight: 900;
+}
+
+#Prete {
+    background: var(--bg1);
+}
