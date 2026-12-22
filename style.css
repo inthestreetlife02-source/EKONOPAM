@@ -36,7 +36,7 @@ body {
 }
 
 section {
-    padding: 50px 100px;
+    padding: 70px 50px;
 }
 
 /* ######################################### */
@@ -55,14 +55,16 @@ nav {
     align-items: center;
     padding: 15px 20px;
     background: var(--bg2);
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
 }
 
-nav.aktiv {
+nav .aktiv {
     box-shadow: 0 5px 5px rgb(0 0 0 / .2);
 }
 
 nav .navigasyon {
     display: flex;
+    gap: 1rem;
 }
 
 nav .navigasyon li {
@@ -75,41 +77,36 @@ nav .navigasyon li a {
     color: var(--bg);
     font-weight: 500;
     transition: color .2s ease-in-out;
+    border-radius: 7px;
+}
+
+nav .navigasyon li .aktiv{
+    color: var(--color1);
 }
 
 
 nav .navigasyon li a:hover {
     color: var(--color1);
-}
-
-.bxs-moon {
-    font-size: 30px;
-    /* margin-right: -600px; */
-    cursor: pointer;
-    color: var(--color1);
-    transition: font-size .3s ease-in-out;
-}
-
-.bxs-moon:hover {
-    font-size: 45px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
 }
 
 
 .btn-1 {
-    font-size: 20px;
+    font-size: 25px;
     font-weight: 500;
     padding: 10px 20px;
     color: var(--bg);
     background: var(--color1);
     border-radius: 7px;
+    box-shadow: 0 5px 5px rgb( 0 0 0 / .2);
     cursor: pointer;
     transition: color .2s ease-in-out,
                       background .2s ease-in-out;
 }
 
 .btn-1:hover {
-    color: #6f23fc;
-    background: var(--bg);
+    color: var(--bg);
+    background: var(--bg2);
 }
 
 
@@ -120,4 +117,119 @@ nav .navigasyon li a:hover {
 .akey {
     width: 100%;
     min-height: 100vh;
+    position: relative;
+    background: no-repeat center / cover url(./src/image/BORD_EKONOPAM-3.jpg);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    color: #000;
+}
+
+.akey img {
+    position: absolute;
+    width: 50%;
+    right: 0;
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-20px);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+
+.akey h1 {
+    font-size: clamp(30px, 5vw, 120px);
+    letter-spacing: 2px;
+    color: var(--bg);
+    text-transform: uppercase;
+}
+
+.akey h1 span {
+    color: var(--color1);
+    text-transform: uppercase;
+}
+
+.akey h1 .span {
+    color: var(--bg1);
+}
+
+.akey p {
+    font-size:  33px;
+    font-weight: 500;
+    color: var(--bg);
+}
+
+.akey .app-box {
+    margin-top: 20px;
+}
+
+.app-box .bx {
+    font-size: 35px;
+    color: var(--bg);
+}
+
+.app-box button {
+    padding: 10px 20px;
+    background: var(--color1);
+    font-size: 35px;
+    color: var(--bg);
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
+    transition: color .2s ease-in-out,
+                      background .2s ease-in-out,
+                      font-size .2s ease-in-out;
+}
+
+
+.app-box button:hover, .app-box button .bx:hover {
+    color: var(--bg);
+    background: #c3a6fd;
+    font-size: 36px;
+}
+
+.payment {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--bg1);
+    position: relative;
+}
+
+.payment .marquee img {
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.payment .marquee {
+    display: flex;    
+    align-items: center;
+    gap: 13rem;
+    position: absolute;
+    top: 27%;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+}
+
+.payment .marquee:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0)
+    }
+    to {
+        transform: translateX(-60%);
+    }
 }
