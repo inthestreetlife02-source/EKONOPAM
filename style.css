@@ -1,32 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-/* GENERALE */
 
-*, ::before, ::after {
+/* ######################################### */
+/* GENERAL */
+/* ######################################### */
+
+
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    border: none;
+    list-style: none;
+    text-decoration: none;
+    scroll-behavior: smooth;
 }
 
 :root {
+    --bg : #f1f1f1;
     --bg1: #18024c;
-    --bg2: #6f23fC;
-    --bg3: #c3a6fd;
-    --color:  #fefefe;
-    --border: 1px solid transparent;
-    --radius: 5px;
-    --shadow: 0 5px 5px rgb(0 0 0 / .2);
+    --color1: #6f23fc;
+    --bg2: #c3a6fd;
 }
 
 body {
-    width: 100%;
-    height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(45deg, #6f23fC, #c3a6fd );
+    background: var(--bg);
+    color: #000;
+    overflow-x: hidden;
 }
 
-/* HEADER */
+.logo img {
+    width: 300px;
+}
 
-header {
-    height: 120px;
-    background: var(--color);
+section {
+    padding: 70px 50px;
+}
+
+/* ######################################### */
+/* NAVIGATION */
+/* ######################################### */
+
+
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--bg2);
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
+}
+
+nav .aktiv {
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
+}
+
+nav .navigasyon {
+    display: flex;
+    gap: 1rem;
+}
+
+nav .navigasyon li {
+    position: relative;
+}
+
+nav .navigasyon li a {
+    font-size: 2rem;
+    padding: 10px 20px;
+    color: var(--bg);
+    font-weight: 500;
+    transition: color .2s ease-in-out;
+    border-radius: 7px;
+}
+
+nav .navigasyon li .aktiv{
+    color: var(--color1);
+}
+
+
+nav .navigasyon li a:hover {
+    color: var(--color1);
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
+}
+
+
+.btn-1 {
+    font-size: 25px;
+    font-weight: 500;
+    padding: 10px 20px;
+    color: var(--bg);
+    background: var(--color1);
+    border-radius: 7px;
+    box-shadow: 0 5px 5px rgb( 0 0 0 / .2);
+    cursor: pointer;
+    transition: color .2s ease-in-out,
+                      background .2s ease-in-out;
+}
+
+.btn-1:hover {
+    color: var(--bg);
+    background: var(--bg2);
+}
+
+
+/* ######################################### */
+/* HOME */
+/* ######################################### */
+
+.akey {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    background: no-repeat center / cover url(./src/image/BORD_EKONOPAM-3.jpg);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    color: #000;
+}
+
+.akey img {
+    position: absolute;
+    width: 50%;
+    right: 0;
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-20px);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+
+.akey h1 {
+    font-size: clamp(30px, 5vw, 120px);
+    letter-spacing: 2px;
+    color: var(--bg);
+    text-transform: uppercase;
+}
+
+.akey h1 span {
+    color: var(--color1);
+    text-transform: uppercase;
+}
+
+.akey h1 .span {
+    color: var(--bg1);
+}
+
+.akey p {
+    font-size:  33px;
+    font-weight: 500;
+    color: var(--bg);
+}
+
+.akey .app-box {
+    margin-top: 20px;
+}
+
+.app-box .bx {
+    font-size: 35px;
+    color: var(--bg);
+}
+
+.app-box button {
+    padding: 10px 20px;
+    background: var(--color1);
+    font-size: 35px;
+    color: var(--bg);
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: 0 5px 5px rgb(0 0 0 / .2);
+    transition: color .2s ease-in-out,
+                      background .2s ease-in-out,
+                      font-size .2s ease-in-out;
+}
+
+
+.app-box button:hover, .app-box button .bx:hover {
+    color: var(--bg);
+    background: #c3a6fd;
+    font-size: 36px;
+}
+
+.payment {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--bg1);
+    position: relative;
+}
+
+.payment .marquee img {
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.payment .marquee {
+    display: flex;    
+    align-items: center;
+    gap: 13rem;
+    position: absolute;
+    top: 27%;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+}
+
+.payment .marquee:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0)
+    }
+    to {
+        transform: translateX(-60%);
+    }
 }
